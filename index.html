@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventions That Changed The World</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-gear"><i class="fa-solid fa-gear"></i></div>
+    <p class="loader-text">Drafting the blueprints&hellip;</p>
+  </div>
+</div>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      <span class="logo-mark"><i class="fa-solid fa-lightbulb"></i></span>
+      <span class="logo-text">Inventions <em>That Changed The World</em></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#inventions" class="nav-link">Inventions</a>
+      <a href="#timeline" class="nav-link">Timeline</a>
+      <a href="#stats" class="nav-link">Stats</a>
+      <a href="#facts" class="nav-link">Fun Facts</a>
+      <a href="#quiz" class="nav-link">Quiz</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="favToggleNav" title="View favorites">
+        <i class="fa-solid fa-bookmark"></i>
+        <span class="fav-count" id="favCount">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Toggle dark / light mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow"><i class="fa-solid fa-drafting-compass"></i> Patent No. &mdash; 001 to &infin;</p>
+    <h1 class="hero-title">Inventions That<br>Changed The <span class="highlight">World</span></h1>
+    <p class="hero-subtitle" id="typingTarget"></p>
+    <div class="hero-buttons">
+      <a href="#inventions" class="btn btn-primary pulse">
+        <span>Explore More</span> <i class="fa-solid fa-arrow-down"></i>
+      </a>
+      <a href="#quiz" class="btn btn-outline">Test Your Knowledge</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span></span>
+  </div>
+</section>
+
+<!-- INVENTIONS -->
+<section class="section" id="inventions">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Archive</p>
+      <h2>Landmark Inventions</h2>
+      <p class="section-desc">Search the archive or filter by discipline to find the breakthroughs that redrew the map of human progress.</p>
+    </div>
+
+    <div class="controls reveal">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search inventions, inventors, years...">
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="Transportation">Transportation</button>
+        <button class="chip" data-filter="Communication">Communication</button>
+        <button class="chip" data-filter="Medicine">Medicine</button>
+        <button class="chip" data-filter="Energy">Energy</button>
+        <button class="chip" data-filter="Computing">Computing</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+    <p class="no-results" id="noResults" hidden>No inventions match your search. Try a different term or filter.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section section-alt" id="timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chronology</p>
+      <h2>The Timeline of Progress</h2>
+      <p class="section-desc">Follow the invention trail from the ancient wheel to the connected internet.</p>
+    </div>
+    <div class="timeline-wrap reveal">
+      <div class="timeline-line"></div>
+      <div class="timeline-track" id="timelineTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h3 class="counter" data-target="8">0</h3>
+        <p>Inventions Featured</p>
+      </div>
+      <div class="stat-card reveal">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <h3 class="counter" data-target="26">0</h3>
+        <p>Centuries Covered</p>
+      </div>
+      <div class="stat-card reveal">
+        <i class="fa-solid fa-user-graduate"></i>
+        <h3 class="counter" data-target="9">0</h3>
+        <p>Inventors Featured</p>
+      </div>
+      <div class="stat-card reveal">
+        <i class="fa-solid fa-microchip"></i>
+        <h3 class="counter" data-target="5">0</h3>
+        <p>Technologies Created</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS -->
+<section class="section section-alt" id="facts">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Trivia Drawer</p>
+      <h2>Fun Invention Facts</h2>
+    </div>
+    <div class="fact-card reveal">
+      <i class="fa-solid fa-quote-left quote-icon"></i>
+      <p id="factText">Click the button to reveal a fact.</p>
+      <button class="btn btn-primary" id="newFactBtn"><i class="fa-solid fa-shuffle"></i> Give Me Another Fact</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Examination Room</p>
+      <h2>Invention Quiz</h2>
+      <p class="section-desc">Ten questions. One patent-worthy score. Good luck.</p>
+    </div>
+
+    <div class="quiz-card reveal">
+      <div class="quiz-top-row">
+        <span id="quizQuestionCount">Question 1 / 10</span>
+        <span id="quizScore">Score: 0</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="quizProgress"></div>
+      </div>
+
+      <div id="quizBody">
+        <h3 id="quizQuestion" class="quiz-question"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div id="quizResult" class="quiz-result" hidden>
+        <i class="fa-solid fa-trophy"></i>
+        <h3>Quiz Complete!</h3>
+        <p id="quizResultText"></p>
+        <button class="btn btn-primary" id="restartQuizBtn"><i class="fa-solid fa-rotate-right"></i> Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-alt" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Visual Archive</p>
+      <h2>Invention Gallery</h2>
+      <p class="section-desc">Click any image to open it full size.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Correspondence</p>
+      <h2>Get In Touch</h2>
+      <p class="section-desc">Have a favorite invention we missed? Send us a note.</p>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="nameInput">Name</label>
+        <input type="text" id="nameInput" name="name" placeholder="Ada Lovelace">
+        <span class="error-msg" id="nameError"></span>
+      </div>
+      <div class="form-group">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" name="email" placeholder="ada@example.com">
+        <span class="error-msg" id="emailError"></span>
+      </div>
+      <div class="form-group">
+        <label for="messageInput">Message</label>
+        <textarea id="messageInput" name="message" rows="5" placeholder="Tell us what you think..."></textarea>
+        <span class="error-msg" id="messageError"></span>
+      </div>
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      <p class="form-success" id="formSuccess" hidden><i class="fa-solid fa-circle-check"></i> Message sent! We'll be in touch.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="logo-mark"><i class="fa-solid fa-lightbulb"></i></span>
+      <p>Inventions That Changed The World</p>
+      <p class="footer-tag">Documenting the ideas that rebuilt civilization, one patent at a time.</p>
+    </div>
+    <div class="footer-social">
+      <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Inventions That Changed The World. All rights reserved.</p>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+</footer>
+
+<!-- INVENTION MODAL -->
+<div class="modal-overlay" id="inventionModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="modal-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- FAVORITES DRAWER -->
+<div class="fav-drawer" id="favDrawer">
+  <div class="fav-drawer-head">
+    <h3><i class="fa-solid fa-bookmark"></i> Your Favorites</h3>
+    <button id="favDrawerClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="fav-drawer-body" id="favDrawerBody"></div>
+  <button class="btn btn-outline" id="exportFavBtn"><i class="fa-solid fa-file-pdf"></i> Export as PDF</button>
+</div>
+<div class="fav-drawer-backdrop" id="favDrawerBackdrop"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
